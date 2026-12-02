@@ -33,7 +33,7 @@ cesnet:private-<uzivatel>/encrypted
 |---|---|
 | `Enter configuration password` | heslo ke konfiguraci rclone |
 | `e/n/d/r/c/s/q>` | `n` (nový remote) |
-| `name>` | projekt: `<projekt>-crypt`, soukromá data: `soukrome` |
+| `name>` | projekt: `<projekt>-crypt`, soukromá data: `private-crypt` |
 | `Storage>` | `crypt` |
 | `remote>` | projekt: `cesnet:bioimage-but/<projekt>/encrypted`<br>soukromá data: `cesnet:private-<uzivatel>/encrypted` |
 | `filename_encryption>` | Enter (`standard`) |

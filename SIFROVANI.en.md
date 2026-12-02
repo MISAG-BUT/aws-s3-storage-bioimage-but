@@ -36,7 +36,7 @@ cesnet:private-<user>/encrypted
 |---|---|
 | `Enter configuration password` | your rclone config password |
 | `e/n/d/r/c/s/q>` | `n` (new remote) |
-| `name>` | project: `<project>-crypt`, private data: `private` |
+| `name>` | project: `<project>-crypt`, private data: `private-crypt` |
 | `Storage>` | `crypt` |
 | `remote>` | project: `cesnet:bioimage-but/<project>/encrypted`<br>private data: `cesnet:private-<user>/encrypted` |
 | `filename_encryption>` | Enter (`standard`) |
