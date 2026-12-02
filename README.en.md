@@ -38,14 +38,14 @@ invitation and sign in with your home institution.
 4. Click **New key**, enter a name (e.g. `laptop`) and create the key.
 5. **Save the Access key and the Secret key right away.** The secret key is shown only once. If you
    lose it, create a new key and delete the old one in Gatekeeper.
+6. Check the **group ID (tenant)** on the group page in Gatekeeper: it must be
+   `94b66cdd_86a7_41a0_9d47_97f7b10fcdb7`. If it is different, you are in a different group; select the
+   correct one and create the key again.
 
-## 3. Send your ID to the administrator
-In Gatekeeper, the group page shows the **group ID (tenant)** and your **user ID**.
-- The group ID must be `94b66cdd_86a7_41a0_9d47_97f7b10fcdb7`. If it is different, you are in a different
-  group; go back to step 2.
-- Send the administrator your **user ID** and tell them which projects you need access to.
+You do not need to send the administrator anything: they get your ID directly from Perun. Just tell
+them which projects you need access to.
 
-## 4. Install rclone
+## 3. Install rclone
 - **Windows** (PowerShell), then open a new terminal:
   ```powershell
   winget install -e --id Rclone.Rclone
@@ -79,7 +79,7 @@ Check:
 rclone version
 ```
 
-## 5. Encrypt the rclone config (mandatory)
+## 4. Encrypt the rclone config (mandatory)
 rclone stores your keys in its config file. **The file must always be encrypted with a password**, and
 you must do this before you enter any keys:
 ```
@@ -94,7 +94,7 @@ Check: the following command prints the config file path. The file must start wi
 rclone config file
 ```
 
-## 6. Set up the connection
+## 5. Set up the connection
 Run:
 ```
 rclone config
@@ -103,7 +103,7 @@ and answer as follows (for choices, type the text, not the number; numbers diffe
 
 | Prompt | Answer |
 |---|---|
-| `Enter configuration password` | the config password from step 5 |
+| `Enter configuration password` | the config password from step 4 |
 | `n) New remote` | `n` |
 | `name>` | `cesnet` |
 | `Storage>` | `s3` |
@@ -128,7 +128,7 @@ key prompt), run `rclone config`, choose `e` (edit), remote `cesnet` and enter t
 
 Never send or commit the config file, not even the encrypted one.
 
-## 7. Check your access (once the administrator confirms the setup)
+## 6. Check your access (once the administrator confirms the setup)
 ```
 rclone lsd cesnet:bioimage-but                   # folders: common, projects
 rclone ls cesnet:bioimage-but/<project>          # contents of your project
@@ -154,7 +154,7 @@ rclone link --expire 7d cesnet:bioimage-but/<project>/file.tif   # download link
 - `rclone ls cesnet:bioimage-but` (the whole bucket at once) fails with 403. Always specify the project.
 - `403 AccessDenied` means you do not have access to that folder.
 - `directory not found` for `cesnet:bioimage-but` means the server does not know your keys: they are missing
-  from the config (check as in step 6), or they come from a different group in Gatekeeper (group ID, see step 3).
+  from the config (check as in step 5), or they come from a different group in Gatekeeper (group ID, see step 2).
 - S3 does not really have folders. A folder appears with its first file; `rclone mkdir` does nothing.
   Some tools, however, create empty "folder markers". Such a folder does not disappear after its files
   are deleted, see below.

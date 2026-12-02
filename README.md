@@ -38,14 +38,14 @@ a přihlas se svou domovskou institucí.
 4. Klikni na **New key**, zadej název (např. `notebook`) a klíč vytvoř.
 5. **Hned si ulož Access key i Secret key.** Secret key se zobrazí jen jednou. Když ho ztratíš,
    vygeneruj nový klíč a starý v Gatekeeperu smaž.
+6. Zkontroluj **ID skupiny (tenant)** u skupiny v Gatekeeperu: musí být
+   `94b66cdd_86a7_41a0_9d47_97f7b10fcdb7`. Pokud je jiné, jsi v jiné skupině; vyber správnou
+   a klíč vytvoř znovu.
 
-## 3. Pošli správci své ID
-V Gatekeeperu u skupiny najdeš **ID skupiny (tenant)** a **ID uživatele**.
-- ID skupiny musí být `94b66cdd_86a7_41a0_9d47_97f7b10fcdb7`. Pokud je jiné, jsi v jiné skupině;
-  vrať se ke kroku 2.
-- Správci pošli **ID uživatele** a napiš, do kterých projektů potřebuješ přístup.
+Správci nic posílat nemusíš, tvé ID si zjistí přímo z Perunu. Jen mu napiš, do kterých projektů
+potřebuješ přístup.
 
-## 4. Nainstaluj rclone
+## 3. Nainstaluj rclone
 - **Windows** (PowerShell), pak otevři nový terminál:
   ```powershell
   winget install -e --id Rclone.Rclone
@@ -79,7 +79,7 @@ Ověření:
 rclone version
 ```
 
-## 5. Zašifruj konfiguraci rclone (povinné)
+## 4. Zašifruj konfiguraci rclone (povinné)
 rclone si ukládá klíče do konfiguračního souboru. **Ten musí být vždy zašifrovaný heslem**, a to ještě
 předtím, než do něj klíče zadáš:
 ```
@@ -94,7 +94,7 @@ Kontrola: následující příkaz vypíše cestu ke konfiguraci. Soubor musí za
 rclone config file
 ```
 
-## 6. Nastav připojení
+## 5. Nastav připojení
 Spusť:
 ```
 rclone config
@@ -103,7 +103,7 @@ a odpovídej takto (u výběru napiš text, ne číslo; čísla se mezi verzemi 
 
 | Otázka | Odpověď |
 |---|---|
-| `Enter configuration password` | heslo ke konfiguraci z kroku 5 |
+| `Enter configuration password` | heslo ke konfiguraci z kroku 4 |
 | `n) New remote` | `n` |
 | `name>` | `cesnet` |
 | `Storage>` | `s3` |
@@ -128,7 +128,7 @@ spusť `rclone config`, zvol `e` (edit), remote `cesnet` a klíče zadej znovu.
 
 Konfiguraci nikomu neposílej a necommituj, ani zašifrovanou.
 
-## 7. Ověř přístup (až ti správce potvrdí nastavení)
+## 6. Ověř přístup (až ti správce potvrdí nastavení)
 ```
 rclone lsd cesnet:bioimage-but                   # složky: common, projekty
 rclone ls cesnet:bioimage-but/<projekt>          # obsah tvého projektu
@@ -154,7 +154,7 @@ rclone link --expire 7d cesnet:bioimage-but/<projekt>/soubor.tif   # odkaz ke st
 - `rclone ls cesnet:bioimage-but` (celý bucket najednou) skončí chybou 403. Vždy zadej projekt.
 - `403 AccessDenied` znamená, že do dané složky nemáš přístup.
 - `directory not found` u `cesnet:bioimage-but` znamená, že server tvé klíče nezná: v konfiguraci chybí
-  (zkontroluj podle kroku 6), nebo jsou z jiné skupiny v Gatekeeperu (ID skupiny viz krok 3).
+  (zkontroluj podle kroku 5), nebo jsou z jiné skupiny v Gatekeeperu (ID skupiny viz krok 2).
 - S3 ve skutečnosti nemá složky. Složka vznikne s prvním souborem; `rclone mkdir` nic neudělá.
   Některé nástroje ale vytvářejí prázdné „značky složek“. Taková složka po smazání souborů nezmizí,
   viz níže.
