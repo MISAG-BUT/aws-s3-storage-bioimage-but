@@ -128,6 +128,16 @@ spusť `rclone config`, zvol `e` (edit), remote `cesnet` a klíče zadej znovu.
 
 Konfiguraci nikomu neposílej a necommituj, ani zašifrovanou.
 
+**Zkratky na buckety (volitelné, doporučené).** V kořeni `cesnet:` buckety nevidíš (výpis je prázdný).
+Zkratky (`alias`) vedou přímo do bucketů, zkracují příkazy a hodí se i pro grafické rozhraní nebo
+`rclone mount`:
+```
+rclone config create bioimage alias remote=cesnet:bioimage-but
+rclone config create private-s3 alias remote=cesnet:private-<uzivatel>
+```
+Pak platí např. `rclone ls bioimage:<projekt>` místo `rclone ls cesnet:bioimage-but/<projekt>`.
+Příkazy v tomto návodu jsou dál v plném tvaru `cesnet:…`, fungují tedy i bez zkratek.
+
 ## 6. Ověř přístup (až ti správce potvrdí nastavení)
 ```
 rclone lsd cesnet:bioimage-but                   # složky: common, projekty

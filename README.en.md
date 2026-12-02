@@ -128,6 +128,16 @@ key prompt), run `rclone config`, choose `e` (edit), remote `cesnet` and enter t
 
 Never send or commit the config file, not even the encrypted one.
 
+**Shortcuts to the buckets (optional, recommended).** The root of `cesnet:` does not list any buckets
+(the listing is empty). Shortcuts (`alias`) point directly to the buckets, make commands shorter and are
+also useful for a graphical interface or `rclone mount`:
+```
+rclone config create bioimage alias remote=cesnet:bioimage-but
+rclone config create private-s3 alias remote=cesnet:private-<user>
+```
+Then you can use e.g. `rclone ls bioimage:<project>` instead of `rclone ls cesnet:bioimage-but/<project>`.
+The commands in this guide keep the full `cesnet:…` form, so they work without the shortcuts too.
+
 ## 6. Check your access (once the administrator confirms the setup)
 ```
 rclone lsd cesnet:bioimage-but                   # folders: common, projects
